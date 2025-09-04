@@ -280,6 +280,333 @@ body {
     margin-top: 20px;
 }
 
+.streaming-section {
+    background: var(--bg-primary);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: var(--shadow-lg);
+    transition: all 0.3s ease;
+    border: 1px solid var(--border-color);
+    margin-bottom: 30px;
+}
+
+.streaming-section:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.streaming-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+/* Record Button Styles */
+.btn-record {
+    background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow);
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 220px;
+    justify-content: center;
+}
+
+.btn-record:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.btn-record.recording {
+    background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+    animation: recording-pulse 2s ease-in-out infinite alternate;
+}
+
+@keyframes recording-pulse {
+    0% {
+        box-shadow: var(--shadow);
+    }
+    100% {
+        box-shadow: 0 0 20px rgba(16, 185, 129, 0.4), var(--shadow-lg);
+    }
+}
+
+/* Volume Meter Styles */
+.volume-meter-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    max-width: 300px;
+}
+
+.volume-label {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+    min-width: 80px;
+}
+
+.volume-meter {
+    flex: 1;
+    height: 8px;
+    background: var(--bg-secondary);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+}
+
+.volume-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #10B981 0%, #F59E0B 50%, #EF4444 100%);
+    width: 0%;
+    transition: width 0.1s ease;
+    border-radius: 10px;
+}
+
+/* Streaming Status */
+.streaming-status {
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-align: center;
+    transition: all 0.3s ease;
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.streaming-status.status-success {
+    background: #D1FAE5;
+    color: #065F46;
+    border: 1px solid #10B981;
+}
+
+.streaming-status.status-error {
+    background: #FEE2E2;
+    color: #991B1B;
+    border: 1px solid #EF4444;
+}
+
+.streaming-status.status-processing {
+    background: #DBEAFE;
+    color: #1E40AF;
+    border: 1px solid #3B82F6;
+}
+
+[data-theme="dark"] .streaming-status.status-success {
+    background: #064E3B;
+    color: #6EE7B7;
+}
+
+[data-theme="dark"] .streaming-status.status-error {
+    background: #7F1D1D;
+    color: #FCA5A5;
+}
+
+[data-theme="dark"] .streaming-status.status-processing {
+    background: #1E3A8A;
+    color: #93C5FD;
+}
+
+/* Audio Visualization */
+.audio-visualization {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0;
+    padding: 15px;
+    background: var(--bg-secondary);
+    border-radius: 15px;
+    border: 1px solid var(--border-color);
+}
+
+#waveformCanvas {
+    background: var(--bg-primary);
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+}
+
+/* Enhanced Audio Output */
+.enhanced-audio-output {
+    margin-top: 20px;
+    padding: 20px;
+    background: var(--bg-secondary);
+    border-radius: 15px;
+    border: 1px solid var(--border-color);
+    animation: fadeIn 0.5s ease-in;
+}
+
+.enhanced-audio-output h3 {
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+}
+
+.enhanced-audio-output audio {
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+.output-controls {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Responsive Design for Streaming */
+@media (max-width: 768px) {
+    .streaming-controls {
+        gap: 15px;
+    }
+    
+    .volume-meter-container {
+        flex-direction: column;
+        gap: 10px;
+        max-width: 100%;
+    }
+    
+    .volume-label {
+        min-width: auto;
+        text-align: center;
+    }
+    
+    .btn-record {
+        min-width: 200px;
+        padding: 12px 30px;
+        font-size: 1rem;
+    }
+    
+    #waveformCanvas {
+        width: 100%;
+        max-width: 350px;
+    }
+    
+    .streaming-section {
+        padding: 20px;
+    }
+}
+
+/* Connection Status Indicators */
+.connection-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.connection-indicator.connected {
+    background: #D1FAE5;
+    color: #065F46;
+}
+
+.connection-indicator.disconnected {
+    background: #FEE2E2;
+    color: #991B1B;
+}
+
+.connection-indicator.connecting {
+    background: #DBEAFE;
+    color: #1E40AF;
+}
+
+[data-theme="dark"] .connection-indicator.connected {
+    background: #064E3B;
+    color: #6EE7B7;
+}
+
+[data-theme="dark"] .connection-indicator.disconnected {
+    background: #7F1D1D;
+    color: #FCA5A5;
+}
+
+[data-theme="dark"] .connection-indicator.connecting {
+    background: #1E3A8A;
+    color: #93C5FD;
+}
+
+/* Loading and Processing States */
+.processing-animation {
+    display: inline-block;
+    animation: processing-dots 1.5s infinite;
+}
+
+@keyframes processing-dots {
+    0%, 20% {
+        content: '';
+    }
+    40% {
+        content: '.';
+    }
+    60% {
+        content: '..';
+    }
+    80%, 100% {
+        content: '...';
+    }
+}
+
+/* Enhanced Visual Feedback */
+.streaming-active .streaming-section {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.1), var(--shadow-lg);
+}
+
+/* Audio Level Indicators */
+.audio-level-high .volume-fill {
+    background: linear-gradient(90deg, #EF4444 0%, #DC2626 100%);
+}
+
+.audio-level-medium .volume-fill {
+    background: linear-gradient(90deg, #F59E0B 0%, #D97706 100%);
+}
+
+.audio-level-low .volume-fill {
+    background: linear-gradient(90deg, #10B981 0%, #059669 100%);
+}
+
+/* Accessibility Improvements */
+.btn-record:focus,
+.btn-record:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+/* Smooth Transitions */
+* {
+    transition-property: background-color, border-color, color, fill, stroke, opacity, box-shadow, transform;
+}
+
+/* High Contrast Mode Support */
+@media (prefers-contrast: high) {
+    .volume-meter {
+        border: 2px solid var(--text-primary);
+    }
+    
+    .streaming-status {
+        border: 2px solid currentColor;
+    }
+    
+    .btn-record {
+        border: 2px solid transparent;
+    }
+}
+
 .metric-card {
     background: var(--bg-secondary);
     padding: 15px;
